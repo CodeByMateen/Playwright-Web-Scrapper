@@ -1,0 +1,22 @@
+Selector mistakes and fix when clicking first school
+
+1) Too-broad selector
+- Used: a[href*="/home.aspx?orgTypeCode="]
+- Problem: matched districts/state and clicked the wrong link.
+
+2) Hardcoded text fallback
+- Used a static text match to force a specific school.
+- Problem: not robust and region/order dependent.
+
+3) Clicked an anchor without href
+- The first row contains an <a name="A"> anchor (no href). The selector did not exclude it, so the click did nothing.
+
+Correct approach (working)
+- Scope to results table and require href:
+  table[width="600px"] .newblubg a[href]
+- Click the first match and wait for navigation.
+
+Rules for next steps
+- Always target anchors with href inside the results container.
+- Avoid static text unless explicitly required.
+- Wrap clicks with a navigation wait when a page change is expected.
